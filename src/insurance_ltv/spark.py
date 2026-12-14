@@ -1,53 +1,25 @@
 """Read-only Spark checks. No workspace configuration or Spark session at import."""
 
 import csv
-import re
 from importlib.resources import files
 
-from .fetch import source_hashes
-from .source import COLUMNS, EXPECTED_IDS, EXPECTED_ROWS, PORTFOLIO
+from .ingestion.portfolio import read_raw_portfolio, volume_file
+from .source import EXPECTED_IDS, EXPECTED_ROWS
 from .targets import TERM_COLUMNS, adjudicate
+
+__all__ = ["check_audit", "check_cohorts", "read_verified", "run_checks", "volume_file"]
 
 RESOURCES = files("insurance_ltv").joinpath("resources")
 PARITY_KEYS = ["due_year", "state", "reason", "risk_reason", "pp_reason"]
 
 
-def volume_file(csv_path: str) -> str:
-    """Require the explicit catalog/schema/volume/file form. No path globs."""
-    match = re.fullmatch(
-        r"/Volumes/([\w-]+)/([\w-]+)/([\w-]+)/" + re.escape(PORTFOLIO), csv_path
-    )
-    if (
-        not match
-        or match[1].lower() in {"samples", "system"}
-        or match[2].lower() in {"default", "information_schema"}
-    ):
-        raise ValueError(
-            "Select the original portfolio in a private /Volumes/catalog/schema/volume/ path"
-        )
-    return csv_path
-
-
 def read_verified(spark, path: str):
-    """Verify original bytes inside Spark before parsing any rows."""
-    expected = source_hashes()[PORTFOLIO]
-    hashes = (
-        spark.read.format("binaryFile")
-        .load(path)
-        .selectExpr("sha2(content, 256) AS digest")
-        .collect()
-    )
-    if len(hashes) != 1 or hashes[0].digest != expected:
-        raise ValueError("Expected one unmodified V2 portfolio")
-    raw = spark.read.options(
-        header=True, sep=";", mode="FAILFAST", inferSchema=False
-    ).csv(path)
-    if raw.columns != COLUMNS:
-        raise ValueError("Unexpected portfolio header")
+    """Project only the typed fields needed for the read-only checks."""
+    raw = read_raw_portfolio(spark, path)
     return raw.selectExpr(
         "cast(ID as bigint) AS ID",
         *[
-            f"to_date(nullif({column}, 'NA'), 'dd/MM/yyyy') AS {column}"
+            f"to_date(nullif(nullif({column}, 'NA'), ''), 'dd/MM/yyyy') AS {column}"
             for column in TERM_COLUMNS
             if column.startswith("Date_")
         ],
