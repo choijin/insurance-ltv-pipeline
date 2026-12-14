@@ -1,0 +1,5 @@
+start_year,rows,days_365,days_366,non_anniversary,before_inception,contiguous,gap,overlap,positive_cost,negative_cost,negative_count,history_decrease,history_above_first_year_with_later_claim,positive_cost_zero_count,zero_cost_nonzero_count,positive_history_zero_current_later_claim,no_fuel,no_length,nonpositive_premium,lapse_gt_one,lapse_no_date,date_zero_lapse,termination_after_due,termination_after_start,later_starts_on_termination,later_cost_on_termination
+2015,4559,0,4559,0,0,3333,0,0,1367,0,0,0,73,0,0,47,42,304,0,94,32,1580,747,1923,1128,3
+2016,31428,26696,4732,0,12,24248,0,0,8888,0,0,0,497,0,0,358,476,3013,0,567,544,9283,4059,11215,7376,25
+2017,33753,33753,0,0,14,24472,0,0,6004,0,0,0,349,0,0,453,573,3377,0,585,913,4860,388,6455,3966,31
+2018,35815,35815,0,0,42,0,0,0,3387,0,0,0,0,0,0,0,673,3635,0,294,887,252,0,718,0,0

@@ -1,0 +1,2 @@
+# Compatibility for pip users. Dependencies are defined in pyproject.toml.
+.

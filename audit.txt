@@ -1,0 +1,24 @@
+rows: 105555
+fields: 30
+IDs: 53502
+duplicate ID and term start: 0
+null ID: 0
+nonpositive premium: 0
+negative claims: 0
+Lapse above one: 1540
+zero Lapse with date: 15975
+lapse before start: 404
+lapse at start: 14432
+lapse at start with positive claims: 57
+lapse after scheduled end: 5194
+lapse at end with following record: 9455
+Date_lapse  False  True
+Lapse
+0           68032  15975
+1            2193  17815
+2             141   1144
+3              31    168
+4              10     35
+5               1      6
+6               0      2
+7               0      2

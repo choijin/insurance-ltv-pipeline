@@ -1,0 +1,9 @@
+first_start_year,any_cost,rows,multi_row,varied_inception,varied_risk,multi_policy,dated,repeated_stop,conflicting_stops,mixed_missing_stops,history_below_sum,left_truncated,IDs
+2015,False,7560,2128,0,0,809,1846,829,0,0,0,2519,3145
+2015,True,3725,1205,0,0,460,831,622,0,0,224,934,1414
+2016,False,43743,14015,0,0,5242,10239,4939,0,0,0,14872,19315
+2016,True,21836,7732,0,0,3215,4526,3478,0,0,1262,5565,8780
+2017,False,11174,5090,0,0,2765,1405,953,0,0,0,28,6084
+2017,True,6174,2753,0,0,1905,1009,657,0,0,264,4,3421
+2018,False,9283,0,0,0,4403,209,0,0,0,0,16,9283
+2018,True,2060,0,0,0,1110,128,0,0,0,0,1,2060

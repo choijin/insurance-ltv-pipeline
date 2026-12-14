@@ -1,0 +1,20 @@
+[
+  {
+    "download_url": "https://data.mendeley.com/public-files/datasets/5cxyb5fp4f/files/965e3003-666a-4965-a7a2-ec5130ad1ad2/file_downloaded",
+    "sha256_hash": "8b451e1898ca42e7092d4011c8e7071235fdc6e859a4e24070960580df433cc2",
+    "size": 12283,
+    "filename": "Descriptive of the variables.xlsx"
+  },
+  {
+    "download_url": "https://data.mendeley.com/public-files/datasets/5cxyb5fp4f/files/e83f1f20-b93e-4971-97a4-5c9a2b7baeef/file_downloaded",
+    "sha256_hash": "00061a64e355a7f9bbd06f1bcd3f0846b1f849955119a812acf2bc7781ee293a",
+    "size": 14527177,
+    "filename": "Motor vehicle insurance data.csv"
+  },
+  {
+    "download_url": "https://data.mendeley.com/public-files/datasets/5cxyb5fp4f/files/f06af09a-39fa-41e2-9ac1-31a70535531e/file_downloaded",
+    "sha256_hash": "d35d967d66563ea291fd6d450cbfdf52f5118c5e7b3625b7b3a9bfa5a9361c3d",
+    "size": 258094,
+    "filename": "sample type claim.csv"
+  }
+]
